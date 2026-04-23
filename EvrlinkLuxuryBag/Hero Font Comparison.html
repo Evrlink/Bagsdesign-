@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evrlink — Hero heading: Frutiger vs Didot</title>
+<style>
+  @font-face { font-family: "Frutiger"; src: url("fonts/Frutiger.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Didot"; src: url("fonts/Didot.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Didot"; src: url("fonts/DidotItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Didot Title"; src: url("fonts/DidotTitle.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --bg-dark: #0e1418;
+    --cream: #f5f2ec;
+    --teal: #00B2C7;
+    --sans: "Frutiger", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Didot", "Didot Title", "Didot LT STD", "Bodoni 72", Georgia, serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0a0f12; color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+  .panel {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 48px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--bg-dark);
+    overflow: hidden;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 65% at 50% 50%, rgba(239,233,222,0.05), transparent 65%);
+    pointer-events: none;
+  }
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(239,233,222,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(239,233,222,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 30%, transparent 85%);
+    pointer-events: none;
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tag {
+    position: absolute;
+    top: 40px;
+    left: 48px;
+    z-index: 3;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 14px rgba(0,178,199,0.7);
+  }
+  .tagnote {
+    position: absolute;
+    top: 44px;
+    right: 48px;
+    z-index: 3;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.45);
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    color: rgba(245,242,236,0.72);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 40px;
+  }
+
+  h1 {
+    color: #f5f2ec;
+    max-width: 22ch;
+    margin-bottom: 32px;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(245,242,236,0.72);
+    max-width: 52ch;
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid rgba(0,178,199,0.3);
+    border-radius: 999px;
+    background: #0e1418;
+    color: #f5f2ec;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+  }
+  .btn .arrow {
+    width: 12px; height: 1px;
+    background: currentColor;
+    position: relative;
+  }
+  .btn .arrow::after {
+    content: ""; position: absolute; right: 0; top: -3px;
+    width: 6px; height: 6px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  /* Frutiger (sans) treatment */
+  .panel--sans h1 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(52px, 8vw, 124px);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  /* Didot (serif) treatment */
+  .panel--serif h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(56px, 8.6vw, 138px);
+    line-height: 1.0;
+    letter-spacing: -0.015em;
+  }
+  .panel--serif h1 .accent {
+    font-style: italic;
+  }
+
+  .meta-row {
+    margin-top: 80px;
+    display: flex;
+    gap: 56px;
+    align-items: baseline;
+    color: rgba(245,242,236,0.38);
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .meta-row .key { color: rgba(245,242,236,0.7); }
+
+  @media (max-width: 720px) {
+    .panel { padding: 90px 24px; }
+    .tag, .tagnote { top: 20px; left: 24px; right: auto; }
+    .tagnote { top: 40px; }
+    .meta-row { flex-direction: column; gap: 12px; align-items: center; margin-top: 48px; }
+  }
+</style>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair;">
+
+  <!-- Option A — Frutiger (current) -->
+  <section class="panel panel--sans">
+    <div class="tag">Option A · Sans</div>
+    <div class="tagnote">Frutiger — geometric, modern</div>
+    <div class="inner" data-cc-id="cc-4">
+      <div class="eyebrow">Luxury Infrastructure</div>
+      <h1 data-cc-id="cc-3" style="">Every luxury item <span class="accent" data-cc-id="cc-2" style="">generates lifetime value</span></h1>
+      <p class="lede">Luxury brands don't see any of it. Evrlink is the missing infrastructure — a permanent ownership passport for every item, so brands earn on every resale, forever.</p>
+      <a href="#" class="btn">Get Early Access <span class="arrow"></span></a>
+
+      <div class="meta-row">
+        <span><span class="key">Font</span> &nbsp;Frutiger</span>
+        <span><span class="key">Weight</span> &nbsp;Medium / 600</span>
+        <span><span class="key">Tracking</span> &nbsp;−0.015em</span>
+        <span><span class="key">Mood</span> &nbsp;Technical · Modern · Infrastructure</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Option B — Didot (serif) -->
+  <section class="panel panel--serif">
+    <div class="tag">Option B · Serif</div>
+    <div class="tagnote">Didot — editorial, luxury heritage</div>
+    <div class="inner">
+      <div class="eyebrow">Luxury Infrastructure</div>
+      <h1>Every luxury item <span class="accent">generates lifetime value.</span></h1>
+      <p class="lede">Luxury brands don't see any of it. Evrlink is the missing infrastructure — a permanent ownership passport for every item, so brands earn on every resale, forever.</p>
+      <a href="#" class="btn">Get Early Access <span class="arrow"></span></a>
+
+      <div class="meta-row">
+        <span><span class="key">Font</span> &nbsp;Didot</span>
+        <span><span class="key">Weight</span> &nbsp;Regular / 400</span>
+        <span><span class="key">Tracking</span> &nbsp;−0.015em</span>
+        <span><span class="key">Mood</span> &nbsp;Editorial · Luxury · Heritage</span>
+      </div>
+    </div>
+  </section>
+
+
+
+</body></html>
